@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  VelocityX — Futuristic Cyberpunk Racing Stopwatch Dashboard
+  SkillCraft Technology — Web Development Internship Task 02
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelocityX — Racing Stopwatch Dashboard</title>
+  <meta name="description" content="VelocityX — a futuristic cyberpunk racing stopwatch dashboard with lap timing, neon HUD, and dark/light modes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+
+  <!-- Animated background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+  <div class="bg-glow glow-3" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Sticky compact navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="COUNTerm home">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">COUNTerm<span class="logo-x"></span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#laps">Laps</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <button id="menuToggle" class="menu-btn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Main stopwatch dashboard -->
+    <section id="dashboard" class="dashboard">
+      <div class="hud-top">
+        <span class="hud-tag">// TELEMETRY ONLINE</span>
+        <span class="hud-tag pulse" id="statusTag">SYSTEM IDLE</span>
+        <span class="hud-tag">SECTOR_01</span>
+      </div>
+
+      <div class="timer-wrap">
+        <!-- Circular racing ring (SVG) -->
+        <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--neon-cyan)" />
+              <stop offset="50%" stop-color="var(--neon-orange)" />
+              <stop offset="100%" stop-color="var(--neon-red)" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="110" cy="110" r="100" />
+          <circle class="ring-fg" cx="110" cy="110" r="100" id="ringFg" />
+          <circle class="ring-dot" cx="110" cy="10" r="4" />
+        </svg>
+
+        <div class="timer" id="timer" aria-live="polite">
+          <span class="t-main"><span id="hh">00</span>:<span id="mm">00</span>:<span id="ss">00</span></span>
+          <span class="t-ms">.<span id="ms">000</span></span>
+        </div>
+      </div>
+
+      <!-- Control panel -->
+      <div class="controls">
+        <button class="btn btn-start" id="startBtn">
+          <span class="btn-glow"></span>
+          <span class="btn-label">START ENGINE</span>
+        </button>
+        <button class="btn btn-pause" id="pauseBtn" disabled>
+          <span class="btn-glow"></span>
+          <span class="btn-label">PAUSE SYSTEM</span>
+        </button>
+        <button class="btn btn-lap" id="lapBtn" disabled>
+          <span class="btn-glow"></span>
+          <span class="btn-label">SAVE LAP</span>
+        </button>
+        <button class="btn btn-reset" id="resetBtn" disabled>
+          <span class="btn-glow"></span>
+          <span class="btn-label">RESET TRACK</span>
+        </button>
+      </div>
+
+      <!-- Telemetry mini stats -->
+      <div class="telemetry">
+        <div class="tele-card">
+          <span class="tele-label">LAPS</span>
+          <span class="tele-value" id="lapCount">0</span>
+        </div>
+        <div class="tele-card">
+          <span class="tele-label">BEST</span>
+          <span class="tele-value cyan" id="bestLap">--:--.---</span>
+        </div>
+        <div class="tele-card">
+          <span class="tele-label">LAST</span>
+          <span class="tele-value orange" id="lastLap">--:--.---</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lap panel -->
+    <section id="laps" class="lap-panel">
+      <div class="lap-head">
+        <h2>LAP LOG</h2>
+        <span class="hud-tag">// HISTORY</span>
+      </div>
+      <div class="lap-list" id="lapList">
+        <div class="lap-empty">No laps recorded. Hit <strong>SAVE LAP</strong> while running.</div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="about">
+      <h2>// SYSTEM_INFO</h2>
+      <div class="about-grid">
+        <div class="about-card"><span class="dot cyan"></span>Millisecond-precision timing engine</div>
+        <div class="about-card"><span class="dot orange"></span>Lap recording with best-lap detection</div>
+        <div class="about-card"><span class="dot green"></span>Dark / Light cyberpunk HUD modes</div>
+        <div class="about-card"><span class="dot red"></span>Pure HTML · CSS · JavaScript</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> VELOCITYX</span>
+    <span class="foot-mid">SkillCraft Technology · Internship Task 02</span>
+    <span class="foot-end">v1.0 · BUILD_STABLE</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
